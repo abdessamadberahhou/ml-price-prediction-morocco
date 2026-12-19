@@ -9,3 +9,10 @@ wheels/
 # Virtual environments
 .venv
 data/scraped_sales_listings.csv
+
+# Web assets and locally trained model
+web/node_modules/
+web/dist/
+outputs/ridge_estimator.joblib
+outputs/ridge_worker.json
+outputs/price_assessment.json
