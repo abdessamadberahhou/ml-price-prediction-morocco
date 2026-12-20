@@ -294,7 +294,7 @@ function Market() {
       <Metrics metrics={metrics} error={metricsError} />
       <Methodology />
     </main>
-    <footer className="market-shell market-footer"><a href={import.meta.env.BASE_URL}>Darvalue estimator</a><span>Research data from Mubawab and Avito</span></footer>
+    <footer className="market-shell market-footer"><a href="#assessment">Assess a price</a><span>Research data from Mubawab and Avito</span></footer>
   </>;
 }
 

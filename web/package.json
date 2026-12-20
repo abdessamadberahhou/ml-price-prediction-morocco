@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build"
+    "build": "vite build",
+    "postbuild": "node -e \"require('node:fs').copyFileSync('dist/index.html', 'dist/market.html')\""
   },
   "dependencies": {
     "@fontsource/plus-jakarta-sans": "^5.3.1",
