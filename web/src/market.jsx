@@ -244,7 +244,7 @@ function Market() {
   return <>
     <header className="market-top">
       <div className="market-shell top-inner">
-        <a href={import.meta.env.BASE_URL} className="market-brand">Darvalue<span>Market Lens</span></a>
+        <a href={import.meta.env.BASE_URL} className="market-brand">Darvalue<span>Market</span></a>
         <nav aria-label="Main navigation"><a href="#assessment">Assess a price</a><a href="#method">How it works</a><a href="#metrics">Model results</a></nav>
       </div>
     </header>

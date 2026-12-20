@@ -272,7 +272,7 @@ function App() {
 
       <footer className="footer">
         <span><Icon name="info" size={17} /> Estimates reflect advertised prices and vary with listing quality.</span>
-        <a href={`${import.meta.env.BASE_URL}market.html`}>Market Lens · Assess an asking price</a>
+        <a href={`${import.meta.env.BASE_URL}market.html`}>Market · Assess an asking price</a>
       </footer>
     </main>
 

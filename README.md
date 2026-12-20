@@ -42,7 +42,7 @@ node web/scripts/build-sites-worker.mjs web/dist outputs/ridge_worker.json /tmp/
 
 The worker serves the React app and handles estimates on the server. The training CSV stays local. Deploy the entry point through the existing Sites project with its Worker hosting manifest.
 
-## Market Lens and price classification
+## Market and price classification
 
 The separate [classification notebook](classification_prix_immobilier.ipynb) builds proxy labels from comparable advertised prices, trains an ordinal logistic classifier, and reports held-out regression and classification metrics. Run its cells to write `outputs/price_assessment.json`. Set `DARVALUE_LISTINGS_CSV` if the listings CSV is outside the default `data/` path.
 
@@ -54,13 +54,13 @@ node web/scripts/build-sites-worker.mjs web/dist outputs/ridge_worker.json /tmp/
 node web/scripts/preview-sites-worker.mjs /tmp/darvalue-market/index.mjs
 ```
 
-Open [Market Lens](http://127.0.0.1:4180/market.html). The original estimator is available at the same origin. The classification metrics measure agreement with the comparable-listing labels.
+Open [Market](http://127.0.0.1:4180/market.html). The original estimator is available at the same origin. The classification metrics measure agreement with the comparable-listing labels.
 
 ## Updated price estimator
 
 The [updated upstream notebook](exam_prix_immobilier.ipynb) compares Ridge with histogram gradient boosting after cleaning location labels.
 
-The hosted estimator can run the notebook-selected model (histogram gradient boosting on log prices). Market Lens uses Ridge as the input to its trained ordinal classifier.
+The hosted estimator can run the notebook-selected model (histogram gradient boosting on log prices). Market uses Ridge as the input to its trained ordinal classifier.
 
 ```sh
 uv run python -m ml_price_prediction_morocco.train_hgb
