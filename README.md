@@ -55,3 +55,18 @@ node web/scripts/preview-sites-worker.mjs /tmp/darvalue-market/index.mjs
 ```
 
 Open [Market Lens](http://127.0.0.1:4180/market.html). The original estimator is available at the same origin. The classification metrics measure agreement with the comparable-listing labels.
+
+## Updated price estimator
+
+The [updated upstream notebook](exam_prix_immobilier.ipynb) compares Ridge with histogram gradient boosting after cleaning location labels.
+
+The hosted estimator can run the notebook-selected model (histogram gradient boosting on log prices). Market Lens uses Ridge as the input to its trained ordinal classifier.
+
+```sh
+uv run python -m ml_price_prediction_morocco.train_hgb
+npm --prefix web run build
+DARVALUE_HGB_MODEL=outputs/hgb_worker.json DARVALUE_PAGES_ORIGIN=https://abdessamadberahhou.github.io \
+  node web/scripts/build-sites-worker.mjs web/dist outputs/ridge_worker.json /tmp/darvalue-market/index.mjs outputs/price_assessment.json
+```
+
+Keep the same CSV and training split to compare the new export with the notebook. The workflow serves both pages on GitHub Pages, and the Worker runs the estimators.

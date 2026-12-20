@@ -16,3 +16,4 @@ web/dist/
 outputs/ridge_estimator.joblib
 outputs/ridge_worker.json
 outputs/price_assessment.json
+outputs/hgb_worker.json

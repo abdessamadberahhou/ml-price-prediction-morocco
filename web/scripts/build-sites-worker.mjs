@@ -41,6 +41,9 @@ if (process.env.DARVALUE_PAGES_ORIGIN) {
   model.pagesOrigin = new URL(process.env.DARVALUE_PAGES_ORIGIN).origin;
 }
 if (assessmentFile) model.assessment = JSON.parse(await readFile(assessmentFile, 'utf8'));
+if (process.env.DARVALUE_HGB_MODEL) {
+  model.hgb = JSON.parse(await readFile(process.env.DARVALUE_HGB_MODEL, 'utf8'));
+}
 const assets = Object.fromEntries(collected);
 if (!assets['/']) throw new Error('Build directory is missing index.html.');
 

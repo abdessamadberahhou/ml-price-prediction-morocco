@@ -14,7 +14,7 @@ FEATURE_LIMITS = {
 }
 
 
-def load_listings(csv_path):
+def load_listings(csv_path, extra_columns=()):
     import pandas as pd
 
     raw = pd.read_csv(csv_path, low_memory=False)
@@ -26,7 +26,7 @@ def load_listings(csv_path):
         & apartments["surface"].between(*FEATURE_LIMITS["surface"])
         & apartments["price"].div(apartments["surface"]).between(1000, 60_000)
     )
-    cleaned = apartments.loc[usable, ["price", *FEATURES]].copy()
+    cleaned = apartments.loc[usable, ["price", *FEATURES, *extra_columns]].copy()
     if len(cleaned) < 2:
         raise ValueError("The CSV must contain at least two eligible apartment listings.")
 

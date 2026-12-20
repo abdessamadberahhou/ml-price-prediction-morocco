@@ -69,6 +69,38 @@ function decodeAsset(encoded) {
   return bytes;
 }
 
+function estimateHgb(model, property) {
+  const normalize = (value = '') => value.normalize('NFKD').replace(/[^\x00-\x7F]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slug = normalize(property.city_slug);
+  const city = Object.hasOwn(model.aliases, slug) ? model.aliases[slug] : slug;
+  const neighborhood = normalize(property.district_name ?? '');
+  const district = neighborhood === 'centre-ville' ? 'centre' : neighborhood;
+  const cityDistrict = district && !model.missingDistricts.includes(district) ? `${city} - ${district}` : '';
+  const features = [city, cityDistrict].map((key, index) => {
+    const categories = model.categories[index];
+    return Object.hasOwn(categories, key) ? categories[key] : null;
+  });
+  features.push(...model.numeric.map((key) => property[key]));
+  let logPrice = model.baseline;
+  for (const tree of model.trees) {
+    let node = tree[0];
+    while (node.length > 1) {
+      const [index, split, left, right, missingLeft] = node;
+      const value = features[index];
+      let goesLeft = missingLeft;
+      if (value !== null) {
+        goesLeft = Array.isArray(split)
+          ? Boolean((split[value >>> 5] >>> (value & 31)) & 1)
+          : value <= split;
+      }
+      node = tree[goesLeft ? left : right];
+    }
+    logPrice += node[0];
+  }
+  return Math.expm1(logPrice);
+}
+
 function classify(assessment, askingPrice, price, surface) {
   const ridge = Math.max(price, assessment.priceFloor);
   const features = [Math.log(askingPrice / ridge), Math.log(surface), Math.log(ridge / surface)];
@@ -118,7 +150,9 @@ function createSite(model, assets) {
     async fetch(request) {
       const path = new URL(request.url).pathname;
       if (path === '/api/status') {
-        return request.method === 'GET' ? json({ modelReady: true }) : json({ error: 'Method not allowed.' }, 405, { Allow: 'GET' });
+        return request.method === 'GET'
+          ? json(model.hgb ? { modelReady: true, priceModel: 'HGB', regression: model.hgb.metrics } : { modelReady: true })
+          : json({ error: 'Method not allowed.' }, 405, { Allow: 'GET' });
       }
       const isAssessment = path === '/api/assessment';
       if (path === '/api/assessment/metrics') {
@@ -141,6 +175,7 @@ function createSite(model, assets) {
             throw new Error('Asking price must be between 100,000 and 20,000,000 MAD.');
           }
           price = estimate(model, property);
+          if (!isAssessment && model.hgb) price = estimateHgb(model.hgb, property);
         } catch (error) {
           return json({ error: error.message }, 400);
         }

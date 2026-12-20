@@ -29,9 +29,9 @@ function Icon({ name, size = 19 }) {
 }
 
 const examples = [
-  { city_slug: 'casablanca', district_name: 'Maarif', surface: 80, rooms: 3, bedrooms: 2, bathrooms: 1, price: 1086000 },
-  { city_slug: 'casablanca', district_name: 'Sidi Moumen', surface: 80, rooms: 3, bedrooms: 2, bathrooms: 1, price: 596000 },
-  { city_slug: 'marrakech', district_name: 'Guéliz', surface: 120, rooms: 4, bedrooms: 3, bathrooms: 2, price: 1990000 },
+  { city_slug: 'casablanca', district_name: 'Maarif', surface: 80, rooms: 3, bedrooms: 2, bathrooms: 1, price: 1196000 },
+  { city_slug: 'casablanca', district_name: 'Sidi Moumen', surface: 80, rooms: 3, bedrooms: 2, bathrooms: 1, price: 566000 },
+  { city_slug: 'marrakech', district_name: 'Guéliz', surface: 120, rooms: 4, bedrooms: 3, bathrooms: 2, price: 1939000 },
 ];
 
 const otherCity = '__other__';
@@ -63,6 +63,7 @@ function App() {
   const [customCity, setCustomCity] = useState(false);
   const [result, setResult] = useState(() => exampleResult(examples[0]));
   const [modelReady, setModelReady] = useState(false);
+  const [priceModel, setPriceModel] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [edited, setEdited] = useState(false);
@@ -73,7 +74,10 @@ function App() {
     const controller = new AbortController();
     fetch(apiUrl('/api/status'), { signal: controller.signal })
       .then((response) => response.ok ? response.json() : null)
-      .then((status) => setModelReady(status?.modelReady === true))
+      .then((status) => {
+        setModelReady(status?.modelReady === true);
+        setPriceModel(status?.priceModel ?? null);
+      })
       .catch(() => {});
     return () => controller.abort();
   }, []);
@@ -165,7 +169,7 @@ function App() {
           <a href="#estimator" className="estimator-link">Estimator</a>
           <a href="#project" className="project-link">Project overview</a>
         </nav>
-        <div className="mode"><span className={modelReady ? 'mode-dot live' : 'mode-dot'} />{modelReady ? 'Model online' : 'Preview mode'}</div>
+        <div className="mode"><span className={modelReady ? 'mode-dot live' : 'mode-dot'} />{modelReady ? (priceModel === 'HGB' ? 'HGB online' : 'Model online') : 'Preview mode'}</div>
       </div>
     </header>
 
