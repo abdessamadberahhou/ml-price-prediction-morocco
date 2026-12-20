@@ -1,0 +1,18 @@
+.diagnostic-chart h4 { margin: 0; font-size: 13px; font-weight: 800; }
+.model-heading { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+.chart-controls { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--chart-control-border, #eadfd6); border-radius: 9px; background: var(--chart-control-track, #f7f0ea); }
+.chart-controls button { padding: 7px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--chart-control-ink, #6d5145); font-size: 11px; font-weight: 800; }
+.chart-controls button:hover,.chart-controls button[aria-pressed=true] { color: var(--accent); }
+.chart-controls button[aria-pressed=true] { background: var(--chart-control-active, #fffdfb); box-shadow: 0 1px 4px #3d291a18; }
+.diagnostic-chart { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,1fr); gap: 18px; align-items: stretch; margin: 17px 0 0; }
+.diagnostic-plot { display: grid; place-items: center; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.diagnostic-plot img { display: block; max-width: 100%; max-height: 315px; width: auto; height: auto; object-fit: contain; }
+.diagnostic-chart figcaption { padding: 15px 13px; border-radius: 10px; background: var(--chart-caption, #f8f2eb); color: var(--chart-caption-ink, #4f3e33); }
+.diagnostic-chart p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.diagnostic-chart a { display: inline-flex; align-items: center; gap: 5px; padding-block: 7px; color: var(--accent); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.diagnostic-chart a { margin-top: 7px; }
+.diagnostic-chart a:hover { text-decoration: underline; }
+
+@media (max-width: 800px) {
+  .diagnostic-chart { grid-template-columns: 1fr; }
+}

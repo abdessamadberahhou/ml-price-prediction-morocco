@@ -126,6 +126,17 @@ fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .metric-panel table + p { margin-top: 12px; }
 .boosting-metrics { margin-bottom: 16px; }
 .boosting-metrics .metric-strip { margin: 12px 0 0; }
+.market-diagnostics {
+  --accent: var(--teal);
+  --chart-control-border: var(--border);
+  --chart-control-track: #edf1ed;
+  --chart-control-ink: var(--muted);
+  --chart-control-active: var(--paper);
+  --chart-caption: #edf1ed;
+  --chart-caption-ink: var(--ink);
+  margin-top: 16px;
+  scroll-margin-top: 16px;
+}
 .confusion-table td.diagonal { background: #dceee3; color: #205a49; font-weight: 800; }
 .class-panel { margin-top: 16px; }
 .method-callout { margin-top: 16px; padding: 16px 20px; border-left: 3px solid #b8764c; background: #f0e9df; }

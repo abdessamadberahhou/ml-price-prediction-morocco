@@ -6,6 +6,7 @@ import '@fontsource/plus-jakarta-sans/latin-600.css';
 import '@fontsource/plus-jakarta-sans/latin-700.css';
 import '@fontsource/plus-jakarta-sans/latin-800.css';
 import { cities, cityName, districts } from './locations.js';
+import Diagnostics from './Diagnostics.jsx';
 import './market.css';
 
 const labels = ['Cheap', 'Fair', 'Expensive'];
@@ -158,6 +159,7 @@ function Metrics({ metrics, error }) {
         </table>
       </section>
     </> : <p className="metrics-status" role="status">{error || 'Loading held-out metrics…'}</p>}
+    <Diagnostics className="metric-panel market-diagnostics" />
   </section>;
 }
 
