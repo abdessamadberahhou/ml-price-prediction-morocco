@@ -69,10 +69,13 @@ function Result({ assessment, stale }) {
       </div>
       <dl className="price-pair">
         <div><dt>Seller’s asking price</dt><dd>{format.format(property.asking_price)} <small>MAD</small></dd></div>
-        <div><dt>Ridge estimate</dt><dd>{format.format(result.price)} <small>MAD</small></dd></div>
+        <div><dt>Ridge estimate used by classifier</dt><dd>{format.format(result.price)} <small>MAD</small></dd></div>
+        {Number.isFinite(result.boostingPrice) && <div className="boosting-estimate">
+          <dt>Updated boosting estimate</dt><dd>{format.format(result.boostingPrice)} <small>MAD</small></dd>
+        </div>}
       </dl>
       <div className="price-gap">
-        <div><span>Difference from estimate</span><strong>{gap > 0 ? '+' : ''}{percent.format(gap)}</strong></div>
+        <div><span>Difference from Ridge estimate</span><strong>{gap > 0 ? '+' : ''}{percent.format(gap)}</strong></div>
         <div className="gap-scale" aria-hidden="true"><i style={{ left: `${move}%` }} /></div>
         <div className="gap-labels" aria-hidden="true"><span>50% below</span><span>Estimate</span><span>50% above</span></div>
       </div>
@@ -104,6 +107,16 @@ function Metrics({ metrics, error }) {
         <div><dt>Ridge RMSE</dt><dd>{format.format(metrics.regression.rmse)} <small>MAD</small></dd></div>
         <div><dt>Classification accuracy</dt><dd>{percent.format(metrics.ordinal.accuracy)}</dd></div>
       </dl>
+      {metrics.boosting && <section className="metric-panel boosting-metrics" aria-labelledby="boosting-metrics-title">
+        <h3 id="boosting-metrics-title">Updated boosting model</h3>
+        <p>Performance of the deployed boosting estimator on {format.format(metrics.boosting.testRows)} held-out listings.</p>
+        <dl className="metric-strip">
+          <div><dt>MAE</dt><dd>{format.format(metrics.boosting.mae)} <small>MAD</small></dd></div>
+          <div><dt>Median absolute error</dt><dd>{format.format(metrics.boosting.medianAbsoluteError)} <small>MAD</small></dd></div>
+          <div><dt>MAPE</dt><dd>{percent.format(metrics.boosting.mape)}</dd></div>
+          <div><dt>R²</dt><dd>{metrics.boosting.r2.toFixed(3)}</dd></div>
+        </dl>
+      </section>}
       <div className="metrics-grid">
         <section className="metric-panel">
           <h3>Classifier vs. baselines</h3>
@@ -237,8 +250,8 @@ function Market() {
       <section className="market-intro">
         <div className="market-shell intro-inner">
           <div><p className="section-label">Moroccan apartment listings</p><h1>Put the asking price <em>in context.</em></h1>
-            <p>Compare a seller’s price with a Ridge estimate and see how it classifies against comparable listings.</p></div>
-          <div className="intro-models"><span>Ridge <strong>Price estimate</strong></span><span>Ordinal logistic <strong>Offer category</strong></span></div>
+            <p>Compare a seller’s price with Ridge and gradient boosting estimates. The ordinal classifier assigns a category using Ridge.</p></div>
+          <div className="intro-models"><span>Gradient boosting <strong>Updated estimate</strong></span><span>Ridge + ordinal logistic <strong>Offer category</strong></span></div>
         </div>
       </section>
       <section id="assessment" className="market-shell market-workspace" aria-label="Apartment price assessment">

@@ -82,6 +82,8 @@ fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .price-pair dt { color: var(--assessment-muted); font-size: 11px; }
 .price-pair dd { margin: 5px 0 0; overflow-wrap: anywhere; font-size: clamp(15px, 2.25vw, 26px); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
 .price-pair dd small { color: var(--assessment-muted); font-size: 10px; letter-spacing: 0; }
+.price-pair .boosting-estimate { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; border-color: #647f87; }
+.boosting-estimate dd { margin: 0; }
 .price-gap { margin-top: 15px; }
 .price-gap > div:first-child, .gap-labels { display: flex; justify-content: space-between; gap: 7px; font-size: 11px; }
 .price-gap span { color: var(--assessment-muted); }
@@ -122,6 +124,8 @@ fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .metric-panel thead { color: var(--muted); font-size: 10px; }
 .metric-panel tbody tr:first-child th { color: var(--teal); }
 .metric-panel table + p { margin-top: 12px; }
+.boosting-metrics { margin-bottom: 16px; }
+.boosting-metrics .metric-strip { margin: 12px 0 0; }
 .confusion-table td.diagonal { background: #dceee3; color: #205a49; font-weight: 800; }
 .class-panel { margin-top: 16px; }
 .method-callout { margin-top: 16px; padding: 16px 20px; border-left: 3px solid #b8764c; background: #f0e9df; }

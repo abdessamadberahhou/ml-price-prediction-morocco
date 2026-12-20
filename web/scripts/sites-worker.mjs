@@ -158,7 +158,7 @@ function createSite(model, assets) {
       if (path === '/api/assessment/metrics') {
         if (request.method !== 'GET') return json({ error: 'Method not allowed.' }, 405, { Allow: 'GET' });
         return model.assessment
-          ? json(model.assessment.metrics)
+          ? json({ ...model.assessment.metrics, boosting: model.hgb?.metrics })
           : json({ error: 'The classification model is unavailable.' }, 503);
       }
       if (path === '/api/predict' || isAssessment) {
@@ -183,7 +183,11 @@ function createSite(model, assets) {
           return json({ error: 'The model could not produce a positive estimate for these details.' }, 422);
         }
         return isAssessment
-          ? json({ price, ...classify(model.assessment, property.asking_price, price, property.surface) })
+          ? json({
+            price,
+            boostingPrice: model.hgb ? estimateHgb(model.hgb, property) : undefined,
+            ...classify(model.assessment, property.asking_price, price, property.surface),
+          })
           : json({ price });
       }
 
